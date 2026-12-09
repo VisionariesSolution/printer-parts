@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Catalog Admin · Printer Parts</title><link rel="stylesheet" href="/admin.css"><script type="module" src="/admin.mjs"></script></head>
+<body><header><div><strong>PARTS <span>/</span> INDEX</strong><a href="https://visionariessolution.github.io/printer-parts/">Public catalog ↗</a></div></header>
+<main>
+<div class="intro"><span>OWNER WORKSPACE</span><h1>Catalog Admin</h1><p>Edit the catalog your team uses to look up printer parts.</p></div>
+<p id="notice" role="status" aria-live="polite">Checking sign-in…</p>
+<section id="gate" class="card gate" hidden>
+  <h2 id="gate-title">Admin sign-in</h2>
+  <form id="login">
+    <label id="activation-label" hidden>One-time setup code<input id="activation" type="password" autocomplete="off" maxlength="48"></label>
+    <label id="pw-label">Admin password<input id="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+    <button class="primary" id="signin">Sign in</button>
+  </form>
+</section>
+<section id="editor" hidden>
+  <div class="toolbar"><strong id="counts"></strong><div><button id="reload" type="button">Reload</button><button id="signout" type="button">Sign out</button></div></div>
+  <div class="grid">
+    <section class="card"><h2>1. Brand &amp; model</h2>
+      <label>Brand<select id="brand"></select></label>
+      <form id="brand-form" class="inline"><label>New brand<input name="brand" required maxlength="60" placeholder="e.g. Epson"></label><button>Add brand</button></form>
+      <label>Model<select id="model"></select></label>
+      <div class="actions"><button type="button" id="new-model">+ Add model</button><button type="button" id="edit-model">Edit model</button></div>
+      <form id="model-form" hidden><h3 id="model-title"></h3>
+        <label>Model name<input name="model" required maxlength="64" placeholder="e.g. M426FDN"></label>
+        <label>Paper size<select name="size"><option>A4</option><option>A3</option></select></label>
+        <label>Series <small>optional</small><input name="family" maxlength="120"></label>
+        <label>Model notes <small>optional</small><input name="notes" maxlength="450"></label>
+        <div class="actions"><button class="primary">Save model</button><button id="cancel-model" type="button">Cancel</button></div>
+      </form>
+    </section>
+    <section class="card"><div class="cardhead"><h2>2. Parts &amp; slots</h2><button id="new-part" type="button" class="primary">+ Add part</button></div>
+      <p id="part-caption"></p>
+      <form id="part-form" hidden><h3 id="part-title"></h3>
+        <div class="two"><label>Part code<input name="code" required maxlength="110" placeholder="e.g. RM2-5452-010CN"></label><label>Slot<select id="slot" required></select></label></div>
+        <label id="custom-label" hidden>Custom slot name<input id="custom-slot" maxlength="90" placeholder="e.g. Bypass Tray Pickup Roller"></label>
+        <label>Part name <small>optional</small><input name="name" maxlength="150"></label>
+        <div class="two"><label>Part type<select name="type"><option>OEM</option><option>Compatible</option></select></label><label>Verification<select name="status"><option>Not Yet Verified</option><option>Source-checked</option><option>Verified</option></select></label></div>
+        <label>Source link <small>required if marked verified</small><input type="url" name="source" maxlength="900" placeholder="https://…"></label>
+        <details><summary>More part details</summary>
+          <label>Source label<input name="source_type" maxlength="140"></label>
+          <label>Manufacturer<input name="manufacturer" maxlength="90"></label>
+          <label>OEM reference<input name="oem_reference" maxlength="140"></label>
+          <label>Also listed models<input name="compatible_models" maxlength="300"></label>
+          <label>Notes<input name="notes" maxlength="450"></label>
+        </details>
+        <div class="actions"><button class="primary">Save part</button><button id="cancel-part" type="button">Cancel</button></div>
+      </form>
+      <div id="parts"></div>
+    </section>
+  </div>
+</section>
+</main></body></html>
