@@ -2,6 +2,11 @@
 
 Created by Justin Dave & ChatGPT
 
+## December 9, 2026 — Mobile interface refresh
+
+- Reworked the search controls, part cards, source labels and copy buttons for narrow screens.
+- Kept all 15 models and 159 records unchanged, including their verification status.
+
 ## Version 1.9 — December 4, 2026
 
 ### Added
