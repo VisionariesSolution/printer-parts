@@ -141,3 +141,9 @@ Created by Justin Dave & ChatGPT
 - Brand/model autocomplete, A3/A4 parts categories, OEM/Compatible filters, copy buttons, source references and footer credits.
 
 *Version numbers assigned retrospectively for clarity.*
+
+## 2026-12-10: Catalog admin
+
+- Added owner-only sign-in for brands, models, part codes and standard or custom slots.
+- Public lookup keeps the same link and loads saved edits without a sign-in.
+- Kept the original verified catalog records as a fallback if the live catalog is unavailable.
